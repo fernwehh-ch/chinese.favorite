@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고등학교 중국어 - 취미활동 복습</title>
+  <style>
+    :root {
+      --main: #c62828;
+      --sub: #ffebee;
+      --accent: #ef5350;
+      --dark: #222;
+      --light: #fff;
+      --gray: #666;
+      --border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", sans-serif;
+      background: #fafafa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #c62828, #ef5350);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.2rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 18px;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    }
+
+    section h2 {
+      margin-top: 0;
+      color: var(--main);
+      font-size: 1.4rem;
+      border-left: 6px solid var(--accent);
+      padding-left: 0.7rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      perspective: 1000px;
+      height: 140px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-front {
+      background: var(--sub);
+      color: var(--main);
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .card-back {
+      background: var(--main);
+      color: white;
+      transform: rotateY(180deg);
+      font-size: 1rem;
+    }
+
+    .quiz-box {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .question {
+      background: #fff8f8;
+      border: 1px solid #ffd6d6;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    .question h3 {
+      margin-top: 0;
+      color: var(--main);
+      font-size: 1.05rem;
+    }
+
+    .choices {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .choices button {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 10px;
+      background: #f2f2f2;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 1rem;
+    }
+
+    .choices button:hover {
+      background: #ffe0e0;
+    }
+
+    .choices button.correct {
+      background: #c8e6c9;
+      color: #1b5e20;
+      font-weight: bold;
+    }
+
+    .choices button.wrong {
+      background: #ffcdd2;
+      color: #b71c1c;
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 0.6rem;
+      font-weight: bold;
+    }
+
+    .text-study {
+      background: #fffdfd;
+      border: 1px solid #f1dede;
+      padding: 1rem;
+      border-radius: 14px;
+    }
+
+    .sentence {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      border-radius: 10px;
+      background: #faf5f5;
+    }
+
+    .cn {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #b71c1c;
+    }
+
+    .kr {
+      margin-top: 0.5rem;
+      color: var(--gray);
+      display: none;
+    }
+
+    .toggle-btn, .action-btn {
+      margin-top: 0.6rem;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--main);
+      color: white;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.25s;
+    }
+
+    .toggle-btn:hover, .action-btn:hover {
+      background: #a91f1f;
+    }
+
+    .expression-list {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .expression-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .expression-item:hover {
+      background: #fff5f5;
+    }
+
+    .expression-item strong {
+      color: var(--main);
+      font-size: 1.05rem;
+    }
+
+    .expression-meaning {
+      display: none;
+      margin-top: 0.5rem;
+      color: #444;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      section {
+        padding: 1rem;
+      }
+
+      .card {
+        height: 120px;
+      }
+
+      .cn {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>고등학교 중국어 - 취미활동 학습</h1>
+    <p>단어 복습, 퀴즈, 본문 읽기를 한 페이지에서 상호작용으로 학습해 보세요.</p>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>1. 주요 취미활동 단어 복습</h2>
+      <p>카드를 눌러 중국어 단어의 뜻과 병음을 확인하세요.</p>
+      <div class="vocab-grid">
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">看书</div>
+            <div class="card-face card-back">kàn shū<br>책을 읽다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">听音乐</div>
+            <div class="card-face card-back">tīng yīnyuè<br>음악을 듣다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">打篮球</div>
+            <div class="card-face card-back">dǎ lánqiú<br>농구를 하다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">踢足球</div>
+            <div class="card-face card-back">tī zúqiú<br>축구를 하다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">看电影</div>
+            <div class="card-face card-back">kàn diànyǐng<br>영화를 보다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">游泳</div>
+            <div class="card-face card-back">yóuyǒng<br>수영하다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">唱歌</div>
+            <div class="card-face card-back">chàng gē<br>노래하다</div>
+          </div>
+        </div>
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-face card-front">跳舞</div>
+            <div class="card-face card-back">tiào wǔ<br>춤추다</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 단어 퀴즈</h2>
+      <div class="quiz-box">
+        <div class="question" data-answer="2">
+          <h3>Q1. “听音乐”의 뜻은 무엇일까요?</h3>
+          <div class="choices">
+            <button onclick="checkAnswer(this, 1)">운동하다</button>
+            <button onclick="checkAnswer(this, 2)">음악을 듣다</button>
+            <button onclick="checkAnswer(this, 3)">춤추다</button>
+          </div>
+          <div class="result"></div>
+        </div>
+
+        <div class="question" data-answer="1">
+          <h3>Q2. “打篮球”의 뜻은 무엇일까요?</h3>
+          <div class="choices">
+            <button onclick="checkAnswer(this, 1)">농구를 하다</button>
+            <button onclick="checkAnswer(this, 2)">축구를 하다</button>
+            <button onclick="checkAnswer(this, 3)">책을 읽다</button>
+          </div>
+          <div class="result"></div>
+        </div>
+
+        <div class="question" data-answer="3">
+          <h3>Q3. “游泳”은 무엇을 의미할까요?</h3>
+          <div class="choices">
+            <button onclick="checkAnswer(this, 1)">영화를 보다</button>
+            <button onclick="checkAnswer(this, 2)">노래하다</button>
+            <button onclick="checkAnswer(this, 3)">수영하다</button>
+          </div>
+          <div class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 본문 읽기와 해석</h2>
+      <p>버튼을 눌러 한국어 해석을 확인하세요.</p>
+      <div class="text-study">
+        <div class="sentence">
+          <div class="cn">我的爱好是听音乐和看电影。</div>
+          <div class="kr">나의 취미는 음악을 듣는 것과 영화를 보는 것이다.</div>
+          <button class="toggle-btn" onclick="toggleMeaning(this)">해석 보기</button>
+        </div>
+
+        <div class="sentence">
+          <div class="cn">周末我常常跟朋友一起打篮球。</div>
+          <div class="kr">주말에 나는 자주 친구와 함께 농구를 한다.</div>
+          <button class="toggle-btn" onclick="toggleMeaning(this)">해석 보기</button>
+        </div>
+
+        <div class="sentence">
+          <div class="cn">我妹妹喜欢看书，也喜欢唱歌。</div>
+          <div class="kr">내 여동생은 책 읽기를 좋아하고, 노래하는 것도 좋아한다.</div>
+          <button class="toggle-btn" onclick="toggleMeaning(this)">해석 보기</button>
+        </div>
+
+        <div class="sentence">
+          <div class="cn">你有什么爱好？</div>
+          <div class="kr">너는 어떤 취미가 있니?</div>
+          <button class="toggle-btn" onclick="toggleMeaning(this)">해석 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 핵심 표현 학습</h2>
+      <p>표현을 클릭하면 뜻과 사용 설명이 나타납니다.</p>
+      <div class="expression-list">
+        <div class="expression-item" onclick="toggleExpression(this)">
+          <strong>爱好</strong>
+          <div class="expression-meaning">뜻: 취미<br>예문: 我的爱好是看电影。</div>
+        </div>
+        <div class="expression-item" onclick="toggleExpression(this)">
+          <strong>喜欢</strong>
+          <div class="expression-meaning">뜻: 좋아하다<br>예문: 我喜欢听音乐。</div>
+        </div>
+        <div class="expression-item" onclick="toggleExpression(this)">
+          <strong>常常</strong>
+          <div class="expression-meaning">뜻: 자주<br>예문: 我常常打篮球。</div>
+        </div>
+        <div class="expression-item" onclick="toggleExpression(this)">
+          <strong>一起</strong>
+          <div class="expression-meaning">뜻: 함께<br>예문: 我跟朋友一起去学校。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    고등학교 중국어 학습용 인터랙티브 페이지
+  </footer>
+
+  <script>
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+    }
+
+    function checkAnswer(button, selected) {
+      const question = button.closest(".question");
+      const correct = Number(question.dataset.answer);
+      const buttons = question.querySelectorAll("button");
+      const result = question.querySelector(".result");
+
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        if (index + 1 === correct) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selected === correct) {
+        button.classList.add("correct");
+        result.textContent = "정답입니다!";
+        result.style.color = "#1b5e20";
+      } else {
+        button.classList.add("wrong");
+        result.textContent = "오답입니다. 다시 뜻을 확인해 보세요.";
+        result.style.color = "#b71c1c";
+      }
+    }
+
+    function toggleMeaning(button) {
+      const sentence = button.parentElement;
+      const meaning = sentence.querySelector(".kr");
+
+      if (meaning.style.display === "block") {
+        meaning.style.display = "none";
+        button.textContent = "해석 보기";
+      } else {
+        meaning.style.display = "block";
+        button.textContent = "해석 숨기기";
+      }
+    }
+
+    function toggleExpression(item) {
+      const meaning = item.querySelector(".expression-meaning");
+      if (meaning.style.display === "block") {
+        meaning.style.display = "none";
+      } else {
+        meaning.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
